@@ -1,0 +1,12 @@
+Package: helloworld
+Version: 1.0
+Section: utils
+Priority: optional
+Architecture: amd64
+Depends: libc6 (>= 2.2.5)
+Maintainer: Dina Abi Akar <dza03@mail.aub.edu>
+Homepage: https://github.com/dza03/EECE435L_Lab11
+Description: A simple Hello World application
+ Prints "Hello, World from Dina_AbiAkar!" to the console.
+ Built for EECE 435L Lab 11 (Configuration and Deployment Tools).
+ Ships the helloworld binary, a README and a user guide.

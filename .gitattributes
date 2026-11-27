@@ -1,0 +1,12 @@
+# Linux files must keep LF line endings or bash/dpkg/rpmbuild will choke on \r
+*.sh    text eol=lf
+*.c     text eol=lf
+*.spec  text eol=lf
+linux/control text eol=lf
+
+# Built packages are binary
+*.msi   binary
+*.deb   binary
+*.rpm   binary
+*.zip   binary
+*.exe   binary

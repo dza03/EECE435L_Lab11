@@ -1,0 +1,13 @@
+# Build outputs (rebuilt from source; the final packages live in packages/)
+windows/helloworld.exe
+*.wixpdb
+*.wixobj
+linux/helloworld
+linux/helloworld_Dina_AbiAkar/
+linux/*.deb
+
+# WiX local extension cache
+.wix/
+
+# Personal step-by-step checklist (not part of the submission)
+MY_STEPS.md

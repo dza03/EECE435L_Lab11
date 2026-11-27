@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  EECE 435L - Lab 11: MSI package for the "Hello World" application.
+  Author: Dina Abi Akar
+  Toolset: WiX Toolset v5
+
+  Build (from this folder):
+    wix extension add -g WixToolset.UI.wixext/5.0.2
+    wix build Product.wxs -arch x64 -ext WixToolset.UI.wixext -o helloworld_Dina_AbiAkar.msi
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+
+  <!-- ============================================================
+       PACKAGE: product-level metadata stored in the MSI database
+       (Property table + Summary Information stream).
+       ============================================================ -->
+  <Package Name="Hello World - Dina AbiAkar"
+           Manufacturer="Dina Abi Akar"
+           Version="1.0.0.0"
+           Language="1033"
+           Scope="perMachine"
+           UpgradeCode="42EBC8EF-DE56-4FDD-B157-0A53D2FA7D5B">
+
+    <SummaryInformation Description="Hello World installer - EECE 435L Lab 11"
+                        Manufacturer="Dina Abi Akar"
+                        Keywords="Installer, EECE435L, Lab11, HelloWorld" />
+
+    <!-- Installing a newer version removes the older one automatically. -->
+    <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+
+    <!-- Put all files in one cabinet embedded inside the .msi (single-file installer). -->
+    <MediaTemplate EmbedCab="yes" />
+
+    <!-- Information shown in "Apps & features" / "Programs and Features". -->
+    <Property Id="ARPCONTACT" Value="Dina Abi Akar" />
+    <Property Id="ARPCOMMENTS" Value="Prints 'Hello, World from Dina_AbiAkar!' - EECE 435L Lab 11" />
+    <Property Id="ARPHELPLINK" Value="https://github.com/dza03/EECE435L_Lab11" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/dza03/EECE435L_Lab11" />
+
+    <!-- ============================================================
+       DIRECTORIES: where things go on the target machine.
+       ============================================================ -->
+    <!-- C:\Program Files\HelloWorld_Dina_AbiAkar\ -->
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="HelloWorld_Dina_AbiAkar" />
+    </StandardDirectory>
+
+    <!-- Start menu > Programs > Hello World (Dina AbiAkar) -->
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="AppMenuFolder" Name="Hello World (Dina AbiAkar)" />
+    </StandardDirectory>
+
+    <!-- ============================================================
+       FEATURES: the units the user can choose to install.
+       ============================================================ -->
+    <Feature Id="MainFeature"
+             Title="Hello World Application"
+             Description="The helloworld.exe program, a Start menu shortcut, and a PATH entry so it can be run from any terminal."
+             Level="1"
+             AllowAbsent="no"
+             ConfigurableDirectory="INSTALLFOLDER">
+      <ComponentRef Id="HelloWorldExe" />
+      <ComponentRef Id="PathEnvironment" />
+      <ComponentRef Id="AppShortcut" />
+
+      <Feature Id="DocsFeature"
+               Title="Documentation"
+               Description="README.md and the user guide (help document)."
+               Level="1">
+        <ComponentGroupRef Id="Documentation" />
+      </Feature>
+    </Feature>
+
+    <!-- Wizard UI: Welcome > License > Feature selection > Install. -->
+    <ui:WixUI Id="WixUI_FeatureTree" />
+    <WixVariable Id="WixUILicenseRtf" Value="$(sys.SOURCEFILEDIR)License.rtf" />
+  </Package>
+
+  <!-- ============================================================
+       COMPONENTS: the smallest install units (each has one key path).
+       ============================================================ -->
+  <Fragment>
+    <!-- The program itself. -->
+    <Component Id="HelloWorldExe" Directory="INSTALLFOLDER">
+      <File Id="HelloWorldExeFile" Source="$(sys.SOURCEFILEDIR)helloworld.exe" KeyPath="yes" />
+    </Component>
+
+    <!-- Adds the install folder to the system PATH (removed again on uninstall). -->
+    <Component Id="PathEnvironment" Directory="INSTALLFOLDER">
+      <RegistryValue Root="HKLM" Key="Software\Dina AbiAkar\HelloWorld"
+                     Name="InstallDir" Type="string" Value="[INSTALLFOLDER]" KeyPath="yes" />
+      <Environment Id="AddToPath" Name="PATH" Value="[INSTALLFOLDER]"
+                   Action="set" Part="last" System="yes" Permanent="no" />
+    </Component>
+
+    <!-- Start menu shortcut. It opens cmd.exe with /k so the window stays
+         open and the message can be read. -->
+    <Component Id="AppShortcut" Directory="AppMenuFolder">
+      <Shortcut Id="HelloWorldShortcut"
+                Name="Hello World (Dina AbiAkar)"
+                Description="Runs helloworld.exe"
+                Target="[System64Folder]cmd.exe"
+                Arguments="/k &quot;[INSTALLFOLDER]helloworld.exe&quot;"
+                WorkingDirectory="INSTALLFOLDER" />
+      <RemoveFolder Id="RemoveAppMenuFolder" On="uninstall" />
+      <RegistryValue Root="HKCU" Key="Software\Dina AbiAkar\HelloWorld"
+                     Name="StartMenuShortcut" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+
+    <!-- README + help document, plus a Start menu link to the guide. -->
+    <ComponentGroup Id="Documentation" Directory="INSTALLFOLDER">
+      <Component Id="ReadmeFile">
+        <File Id="ReadmeMd" Source="$(sys.SOURCEFILEDIR)..\README.md" KeyPath="yes" />
+      </Component>
+      <Component Id="UserGuideFile">
+        <File Id="UserGuideTxt" Source="$(sys.SOURCEFILEDIR)..\docs\user_guide.txt" KeyPath="yes" />
+      </Component>
+      <Component Id="UserGuideShortcut" Directory="AppMenuFolder">
+        <Shortcut Id="UserGuideShortcutLink"
+                  Name="User Guide"
+                  Description="Hello World user guide"
+                  Target="[INSTALLFOLDER]user_guide.txt" />
+        <RegistryValue Root="HKCU" Key="Software\Dina AbiAkar\HelloWorld"
+                       Name="UserGuideShortcut" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+  </Fragment>
+</Wix>

@@ -1,0 +1,63 @@
+HELLO WORLD - USER GUIDE
+========================
+Author : Dina Abi Akar
+Version: 1.0
+Course : EECE 435L - Software Tools Lab, Lab 11
+
+1. WHAT IT DOES
+---------------
+"helloworld" is a small command-line program. When you run it, it prints:
+
+    Hello, World from Dina_AbiAkar!
+
+and then exits with status code 0.
+
+2. RUNNING IT ON WINDOWS (installed from helloworld_Dina_AbiAkar.msi)
+---------------------------------------------------------------------
+Option A - Start menu:
+    Start > "Hello World (Dina AbiAkar)"
+    A Command Prompt window opens and shows the message.
+
+Option B - Any terminal:
+    The installer adds the install folder to the system PATH, so in a NEW
+    Command Prompt or PowerShell window type:
+        helloworld
+
+Install location:
+    C:\Program Files\HelloWorld_Dina_AbiAkar\
+        helloworld.exe   - the program
+        README.md        - build/run instructions
+        user_guide.txt   - this guide
+
+Uninstall:
+    Settings > Apps > Installed apps > "Hello World - Dina AbiAkar" > Uninstall
+    (or Control Panel > Programs and Features)
+
+3. RUNNING IT ON DEBIAN / UBUNTU (installed from helloworld_Dina_AbiAkar.deb)
+----------------------------------------------------------------------------
+Install:
+    sudo dpkg -i helloworld_Dina_AbiAkar.deb
+Run:
+    helloworld
+Files installed:
+    /usr/local/bin/helloworld
+    /usr/share/doc/helloworld/README.md
+    /usr/share/doc/helloworld/user_guide.txt
+Check it is installed:
+    dpkg -l | grep helloworld
+Uninstall:
+    sudo dpkg -r helloworld
+
+4. RUNNING IT ON FEDORA / CENTOS (installed from the optional .rpm)
+-------------------------------------------------------------------
+    sudo rpm -i helloworld-1.0-1.fc41.x86_64.rpm
+    helloworld
+    sudo rpm -e helloworld
+
+5. TROUBLESHOOTING
+------------------
+* "helloworld is not recognized" on Windows: close the terminal and open a
+  new one so it picks up the updated PATH, or run the program by its full
+  path: "C:\Program Files\HelloWorld_Dina_AbiAkar\helloworld.exe".
+* "command not found" on Linux: make sure /usr/local/bin is in your PATH
+  (echo $PATH), or run /usr/local/bin/helloworld directly.
